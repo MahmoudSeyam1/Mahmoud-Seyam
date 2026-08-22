@@ -1,0 +1,271 @@
+<header class="gift-header">
+  <div class="main-container">
+    <button type="button" class="burger-btn" id="gift-burger-btn" aria-expanded="false" aria-controls="gift-burger-panel" aria-label="Toggle menu">
+      <svg class="icon-burger" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18 14" width="18" height="14" fill="none">
+        <path d="M0 1H18" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M0 7H18" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M0 13H18" stroke="currentColor" stroke-width="1.5"/>
+      </svg>
+      <svg class="icon-close" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18 18" width="18" height="18" fill="none">
+        <path d="M1 1L17 17M17 1L1 17" stroke="currentColor" stroke-width="1.5"/>
+      </svg>
+    </button>
+
+    <div class="logo-container">
+      <a href="{{ routes.root_url }}" class="logo-text">{{ section.settings.logo_text }}</a>
+    </div>
+
+    <div class="text-container">
+      <h3 class="header-text">{{ section.settings.subtitle }}</h3>
+    </div>
+
+    <div class="link-container">
+      <a href="{{ section.settings.giftGuide_link }}" class="btn-text">
+        {{ section.settings.button_text }}
+        <span class="btn-span">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" class="icon icon-arrow" viewBox="0 0 14 10">
+            <path fill="currentColor" fill-rule="evenodd" d="M8.537.808a.5.5 0 0 1 .817-.162l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 1 1-.708-.708L11.793 5.5H1a.5.5 0 0 1 0-1h10.793L8.646 1.354a.5.5 0 0 1-.109-.546" clip-rule="evenodd"></path>
+          </svg>
+        </span>
+      </a>
+    </div>
+  </div>
+
+
+  <div class="burger-panel" id="gift-burger-panel">
+    <h3 class="header-text">{{ section.settings.subtitle }}</h3>
+    <div class="link-container">
+      <a href="{{ section.settings.giftGuide_link }}" class="btn-text">
+        {{ section.settings.button_text }}
+        <span class="btn-span">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" class="icon icon-arrow" viewBox="0 0 14 10">
+            <path fill="currentColor" fill-rule="evenodd" d="M8.537.808a.5.5 0 0 1 .817-.162l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 1 1-.708-.708L11.793 5.5H1a.5.5 0 0 1 0-1h10.793L8.646 1.354a.5.5 0 0 1-.109-.546" clip-rule="evenodd"></path>
+          </svg>
+        </span>
+      </a>
+    </div>
+  </div>
+</header>
+
+{% stylesheet %}
+.gift-header {
+  width: 100%;
+}
+
+.main-container {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-around;
+  align-items: center;
+  padding: 16px 100px;
+  gap: 16px;
+  flex-wrap: wrap;
+  position: relative;
+}
+
+.burger-btn {
+  display: none;
+  background: none;
+  border: none;
+  padding: 4px;
+  cursor: pointer;
+  color: #000000;
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.burger-btn .icon-close {
+  display: none;
+}
+
+.burger-btn[aria-expanded="true"] .icon-burger {
+  display: none;
+}
+
+.burger-btn[aria-expanded="true"] .icon-close {
+  display: block;
+}
+
+.logo-container {
+  flex: 0 0 auto;
+}
+
+.logo-container .logo-text {
+  text-decoration: none;
+  color: #000000;
+  font-size: 32px;
+  font-weight: bold;
+  text-transform: uppercase;
+  margin: 0;
+  white-space: nowrap;
+  font-family:Arial, Helvetica, sans-serif
+}
+
+.text-container {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.text-container .header-text {
+  font-family: Jost, sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.3;
+  letter-spacing: 0;
+  text-align: center;
+  vertical-align: middle;
+  margin: 0;
+}
+
+.link-container {
+  display: flex;
+  flex: 0 0 auto;
+  text-align: center;
+  justify-content: center;
+  align-items: center;
+  text-transform: uppercase;
+  width: 207px;
+  height: 44px;
+  font-weight: bold;
+  opacity: 1;
+  background-color: #FFF544;
+  cursor: pointer;
+  transition: background-color 0.25s ease;
+}
+
+.link-container:hover {
+  background-color: #000000;
+}
+
+.link-container .btn-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: Jost, sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.28;
+  letter-spacing: 0;
+  text-decoration: none;
+  color: #000000;
+  transition: color 0.25s ease, gap 0.25s ease;
+}
+
+.link-container:hover .btn-text {
+  color: #ffffff;
+  gap: 14px;
+}
+
+.link-container .btn-span {
+  display: inline-flex;
+  align-items: center;
+  opacity: 1;
+  transition: transform 0.25s ease;
+}
+
+.link-container:hover .btn-span {
+  transform: translateX(3px);
+}
+
+.link-container .icon-arrow {
+  width: 14px;
+  height: 10px;
+}
+
+
+.burger-panel {
+  display: none;
+}
+
+
+@media screen and (max-width: 749px) {
+  .main-container {
+    justify-content: center;
+    padding: 16px;
+  }
+
+  .burger-btn {
+    display: block;
+  }
+
+  .logo-container .logo-text {
+    font-size: 18px;
+    white-space: normal;
+  }
+
+  .main-container .text-container,
+  .main-container .link-container {
+    display: none;
+  }
+
+  .burger-panel[data-open="true"] {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 16px;
+    text-align: center;
+  }
+
+  .burger-panel .header-text {
+    font-size: 14px;
+  }
+
+  .burger-panel .link-container {
+    width: 100%;
+    max-width: 280px;
+  }
+}
+{% endstylesheet %}
+
+<script>
+
+    var btn = document.getElementById('gift-burger-btn');
+    var panel = document.getElementById('gift-burger-panel');
+
+    btn.addEventListener('click', () => {
+      var isOpen = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!isOpen));
+      panel.setAttribute('data-open', String(!isOpen));
+    });
+
+</script>
+
+{% schema %}
+{
+  "name": "Gift Guide Banner",
+  "settings": [
+    {
+      "type": "text",
+      "id": "logo_text",
+      "label": "Logo text",
+      "default": "Tisso Vison"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle text",
+      "default": "Find the ideal gift for your loved ones."
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button text",
+      "default": "choose gift"
+    },
+    {
+      "type": "url",
+      "id": "giftGuide_link",
+      "label": "Gift Gudie Link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Gift Guide Banner"
+    }
+  ]
+}
+{% endschema %}

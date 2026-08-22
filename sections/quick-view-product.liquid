@@ -1,0 +1,315 @@
+<script src="{{ 'variant-picker.js' | asset_url }}" defer></script>
+<div class="custom-product">
+
+  <div class="product-image-content">
+    <div class="product-images">
+      {% assign display_image = product.selected_or_first_available_variant.featured_image | default: product.featured_image %}
+      {% if display_image %}
+        {{ display_image | image_url: width: 1000 | image_tag: 
+          class: 'product-image',
+          loading: 'lazy',
+          alt: product.title
+        }}
+      {% endif %}
+    </div>
+
+    <div class="product-content">
+      <div class="product-info">
+        <h1>{{ product.title }}</h1>
+        <p class="product-price">{{ product.selected_or_first_available_variant.price | money }}</p>
+        <p class="product-description">{{ product.description | strip_html | truncate: 100 }}</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="form-container">
+    {% form "product", product %}
+      <div class="option-block">
+        <myvariant-picker data-section-id="{{ section.id }}" data-product-url="{{ product.url }}">
+          {% for option in product.options_with_values %}
+            <div class="product-form__option">
+              <p class="option-label">{{ option.name }}</p>
+              
+              {% if option.name == "Color"  %}
+                 <div class="swatch-row">
+                  {% for value in option.values %}
+                    <label class="swatch" style="--swatch-color: {{ value | downcase }};">
+                      <input
+                        type="radio"
+                        name="{{ option.name }}"
+                        id="{{ option.name }}-{{ option.value }}"
+                        value="{{ value.variant.id }}"
+                        {% if value == option.selected_value %}checked{% endif %}
+                      >
+                      <span>{{ value }}</span>
+                    </label>
+                  {% endfor %}
+                </div>
+              
+              {% else %}
+                   <div class="select-wrapper">
+                  <select class="size-select" name="{{ option.name }}">
+                    <option value="" disabled {% unless option.selected_value %}selected{% endunless %}>
+                      Choose your {{ option.name | capitalize }}
+                    </option>
+                    {% for value in option.values %}
+                      <option value="{{ value.variant.id }}" id="{{ option.name }}-{{ option.value }}" 
+                        {% if value == option.selected_value %}selected{% endif %}
+                      >
+                        {{ value }}
+                      </option>
+                    {% endfor %}
+                  </select>
+                </div>
+              {% endif %}
+            </div>
+          {% endfor %}
+
+          
+          
+        </myvariant-picker>
+        
+        <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+        <input name="quantity" value="1" type="hidden">
+      </div>
+
+      
+        <button type="submit" class="add-to-cart-btn"
+          {% unless product.selected_or_first_available_variant.available %}
+            disabled
+          {% endunless %}
+        >
+          {% if product.selected_or_first_available_variant.available %}
+          <span>Add to cart</span>
+          <span class="arrow">&#8594;</span>
+          {% else %}
+            <span>Sold Out</span>
+          {% endif %}
+        </button>
+    {% endform %}
+  </div>
+</div>
+
+{% stylesheet %}
+
+.custom-product {
+position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+    min-width: 280px;
+    max-width: 300px;
+    overflow-y: auto;
+    min-height: 450px;
+    background: #fff;
+    display: flex;
+    max-height: 480px;
+    gap: 12px;
+    padding: 10px 12px;
+    box-sizing: border-box;
+    flex-direction: column;
+    justify-content: space-around;
+}
+
+.product-image-content {
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+}
+
+.product-images {
+  width: 120px;
+  height: 140px;
+}
+
+.product-image {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.product-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.product-info h1 {
+  font-family: Jost, sans-serif;
+  font-weight: 300;
+  font-style: Light;
+  font-size: 16px;
+  line-height: 120%;
+  letter-spacing: 0px;
+  vertical-align: middle;
+}
+
+.product-price {
+  font-family: Lustria;
+  font-weight: 400;
+  font-style: Regular;
+  font-size: 16px;
+  line-height: 120%;
+  letter-spacing: 0px;
+  vertical-align: middle;
+}
+
+.product-description {
+  font-family: Jost, sans-serif;
+  font-weight: 300;
+  font-style: Light;
+  font-size: 12px;
+  line-height: 110%;
+  letter-spacing: -1%;
+}
+
+.form-container {
+  max-width: 371px;
+}
+
+.option-block {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 12px;
+}
+
+.product-form__option {
+  display: flex;
+  flex-direction: column;
+}
+
+.option-label {
+font-size: 18px;
+    font-family: Jost;
+    font-weight: 400;
+    margin: 10px 0 0;
+    letter-spacing: -2%;
+    text-transform: capitalize;
+}
+
+.swatch-row {
+  display: flex;
+  border: 1px solid #111;
+}
+
+.swatch {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 12px 0;
+    cursor: pointer;
+    position: relative;
+    padding-left: 10px;
+}
+
+.swatch:not(:last-child) {
+  border-right: 1px solid #111;
+}
+
+.swatch::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 5px;
+  height: 100%;
+  background-color: var(--swatch-color);
+  opacity: 1;
+  transition: opacity 0.15s ease;
+  border-right: 1px solid #111;
+}
+
+
+.swatch input:checked + span {
+  font-weight: 600;
+}
+
+.swatch input {
+  position: absolute;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  cursor: pointer;
+}
+.select-wrapper {
+  border: 1px solid #111;
+  position: relative;
+}
+
+.size-select {
+  width: 100%;
+  padding: 12px 16px;
+  border: none;
+  background: transparent;
+  font-size: 14px;
+  appearance: none;
+  cursor: pointer;
+}
+
+.select-wrapper::after {
+  content: "\25BE";
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  font-size: 18px;
+}
+
+.add-to-cart-btn {
+  width: 100%;
+  background: #111;
+  color: #fff;
+  border: 1.5px solid #000000;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 20px;
+  text-decoration: none;
+  padding: 14px 50px;
+  transition: gap 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 20.48px;
+  letter-spacing: 0px;
+  text-align: center;
+  vertical-align: middle;
+  text-transform: uppercase;
+}
+
+.add-to-cart-btn:hover {
+  gap: 14px;
+  background-color: #FFF544;
+  color: #000000;
+}
+
+.add-to-cart-btn:disabled{
+  background-color: darkgrey;
+  color: #000000;
+  cursor:not-allowed;
+}
+.add-to-cart-btn .arrow {
+  width: 14px;
+  height: 10px;
+  transition: transform 0.25s ease;
+}
+
+@media (max-width: 600px) {
+  .custom-product {
+    flex-direction: column;
+    max-height: 82vh;
+  }
+  .product-images {
+    flex: none;
+  }
+}
+
+{% endstylesheet %}

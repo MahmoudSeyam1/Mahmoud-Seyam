@@ -1,0 +1,265 @@
+<div class="gift-hero">
+  <div class="gift-hero__text-block">
+    <h2 class="gift-hero__heading">{{ section.settings.heading }}</h2>
+    <div class="gift-hero__text">{{ section.settings.subtext }}</div>
+  </div>
+
+  <div class="gift-hero__bg-wrap">
+      {{ section.settings.background_image | image_url: width: 2000 | image_tag:
+        loading: 'lazy',
+        alt: section.settings.heading,
+        class: 'gift-hero__bg-img'
+      }}
+
+    <a href="{{ section.settings.button_link }}" class="gift-hero__cta">
+      <span>{{ section.settings.button_text }}</span>
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" class="icon icon-arrow" viewBox="0 0 14 10">
+        <path fill="currentColor" fill-rule="evenodd" d="M8.537.808a.5.5 0 0 1 .817-.162l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 1 1-.708-.708L11.793 5.5H1a.5.5 0 0 1 0-1h10.793L8.646 1.354a.5.5 0 0 1-.109-.546" clip-rule="evenodd"></path>
+      </svg>
+    </a>
+  </div>
+
+  <div class="gift-hero__announcement gift-hero__announcement--desktop">
+    {{ section.settings.announcement_text }}
+  </div>
+
+  <div class="gift-hero__announcement gift-hero__announcement--mobile">
+    {{ section.settings.announcement_text_mobile }}
+  </div>
+</div>
+
+{% stylesheet %}
+.gift-hero {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.gift-hero__bg-wrap {
+  width: 100%;
+}
+
+.gift-hero__bg-img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.gift-hero__text-block {
+  position: absolute;
+  left: 100px;
+  bottom: 200px;
+  max-width: 500px;
+  z-index: 2;
+}
+
+.gift-hero__heading {
+font-weight: 500;
+font-style: Medium;
+font-size: 70px;
+line-height: 100%;
+letter-spacing: 0px;
+vertical-align: middle;
+  font-family: Jost, sans-serif;
+  color: #000000;
+}
+
+.gift-hero__text {
+  font-family: Jost, sans-serif;
+font-weight: 400;
+font-size: 20px;
+line-height: 140%;
+letter-spacing: 0px;
+vertical-align: middle;
+
+}
+
+.gift-hero__cta {
+  position: absolute;
+  left: 100px;
+  bottom: 100px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background-color: #000000;
+  color: #ffffff;
+  border: 1.5px solid #000000;
+  text-decoration: none;
+  padding: 14px 50px;
+  transition: gap 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+font-weight: 400;
+font-size: 16px;
+line-height: 20.48px;
+letter-spacing: 0px;
+text-align: center;
+vertical-align: middle;
+text-transform: uppercase;
+
+}
+
+.gift-hero__cta:hover {
+  gap: 14px;
+  background-color: #FFF544;
+  color: #000000ff;
+}
+
+.gift-hero__cta .icon-arrow {
+  width: 14px;
+  height: 10px;
+  transition: transform 0.25s ease;
+}
+
+.gift-hero__announcement {
+  width: 100%;
+  background-color: #f4f4f2;
+  text-align: center;
+  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 0.05em;
+  padding: 10px 16px;
+}
+.gift-hero__announcement--mobile {
+  display: none;
+}
+
+@media screen and (max-width: 749px) {
+  .gift-hero__text-block {
+    position: static;
+    max-width: none;
+    text-align: center;
+    padding: 32px 24px 16px;
+  }
+.gift-hero__bg-wrap {
+  position: relative;
+  height: 264px;        
+  overflow: hidden;
+}
+
+.gift-hero__bg-img {
+        position: absolute;
+        bottom: 11px;
+        right: 2px;
+        width: 200%;
+}
+  .gift-hero__heading {
+    font-size: 30px;
+  }
+
+  .gift-hero__text {
+    font-size: 14px;
+  }
+
+  .gift-hero__bg-wrap {
+    position: relative;
+  }
+
+  .gift-hero__cta {
+    left: 50%;
+    right: auto;
+    bottom: auto;
+    top: 48%;
+    transform: translate(-50%, -50%);
+    width: auto;
+    white-space: nowrap;
+    padding: 14px 32px;
+  }
+
+  .gift-hero__cta:hover {
+    transform: translate(-50%, -50%);
+  }
+
+  .gift-hero__text-block {
+    padding: 28px 20px 16px;
+  }
+
+  .gift-hero__text {
+    padding: 0 30px;
+font-weight: 400;
+font-size: 20px;
+line-height: 130%;
+letter-spacing: 0px;
+text-align: center;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .gift-hero__announcement {
+font-weight: 400;
+font-size: 14px;
+line-height: 13.42px;
+letter-spacing: 0px;
+text-align: center;
+vertical-align: middle;
+
+  }
+   .gift-hero__announcement--desktop {
+    display: none;
+  }
+
+  .gift-hero__announcement--mobile {
+    display: block;
+font-weight: 400;
+font-size: 14px;
+line-height: 13.42px;
+letter-spacing: 0px;
+text-align: center;
+
+  }
+}
+
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Gift Guide Hero",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "Background illustration"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "The Gift Guide"
+    },
+    {
+      "type": "richtext",
+      "id": "subtext",
+      "label": "Subtext",
+      "default": "<p>Discover Joy: Your Ultimate Holiday Gift Destination. Explore our curated selection and find the perfect gifts to delight your loved ones this holiday season.</p>"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button text",
+      "default": "Shop now"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "text",
+      "id": "announcement_text",
+      "label": "Bottom announcement text",
+      "default": "Sustainable, ethically made clothes in sizes XXS to 6XL"
+    },
+    {
+        "type": "text",
+        "id": "announcement_text_mobile",
+        "label": "Bottom announcement text (mobile)",
+        "default": "Sustainable, ethically made activewear"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Gift Guide Hero"
+    }
+  ]
+}
+{% endschema %}
